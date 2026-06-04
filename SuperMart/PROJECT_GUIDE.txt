@@ -1,0 +1,53 @@
+# SuperMart - Project Documentation & Feature Guide
+
+## 1. Project Overview (Project Ka Khulasa)
+SuperMart is a premium e-commerce platform developed with a modern, high-conversion UI/UX. The theme follows a "Save Mart" inspired aesthetic but with a more professional Red (#ef233c) and Deep Navy (#2b2d42) color palette.
+
+SuperMart ek premium e-commerce website hai jo modern aur khubsurat design ke sath banayi gayi hai. Iska theme Save Mart se inspire hai lekin colors ko mazeed professional banaya gaya hai (Red aur Navy Blue palette).
+
+---
+
+## 2. Key Features (Sari Details aur Features)
+
+### A. Frontend Experience
+*   **Dynamic Hero Section:** Rotating banners and category highlights.
+*   **Live Search Suggester:** Instant product search results as you type.
+*   **Sticky Header:** Persistent navigation with category dropdown.
+*   **AJAX Cart & Wishlist:** Add/remove items without page reload (fast performance).
+*   **Responsive Shop:** Sidebar filters for categories and price ranges.
+*   **Product Detail Page:** Multi-image gallery, real-time stock status, and customer reviews.
+*   **User Dashboard:** Orders history, profile management, and wishlist tracking.
+
+### B. Functional Details (Kam Kaisay Kar Raha Hai)
+
+#### Authentication (Login aur Register)
+*   **Kaise Ho Raha Hai:** PHP `password_hash` aur `password_verify` use ho raha hai for security.
+*   **CSRF Protection:** Har form ke sath ek unique token attach hai takay hackers interfere na kar sakain.
+*   **Session Management:** Login ke baad user details session mein store hoti hain.
+
+#### Shopping Flow (Cart aur Checkout)
+*   **Cart Logic:** Cart items table `cart` mein (for logged in users) aur `$_SESSION['cart']` mein parallel chalti hain.
+*   **Checkout:** Shipping details collect karne ke baad order transactional logic ke through place hota hai (Success hone par cart khali ho jati hai).
+*   **API Usage:** `api/cart.php` aur `api/wishlist.php` AJAX calls handle kartay hain takay page refresh na ho.
+
+#### Search & Filtering (Search aur Categories)
+*   **Live Search:** JavaScript `fetch` API ke through `api/search.php` se real-time data lata hai.
+*   **Shop Filters:** SQL queries logic categories aur price range ko handle karti hai dynamically.
+
+---
+
+## 3. Database Structure (Database Ki Info)
+*   `products`: Stores all items, prices, and stock.
+*   `categories`: Managed and linked to products.
+*   `users`: Securely stores user credentials.
+*   `orders` & `order_items`: Records every purchase.
+*   `wishlist`: Links users to their liked products.
+*   `product_reviews`: Customer feedback and ratings.
+
+---
+
+## 4. API & Technical Highlights
+*   **Backend:** PHP (Pure) with PDO for secure database interactions.
+*   **Frontend:** HTML5, CSS3, JavaScript (AJAX), Bootstrap 5.3.
+*   **Icons:** Font Awesome & Lucide Icons.
+*   **Branding:** Premium Typography (Inter/Roboto).
